@@ -62,14 +62,31 @@ Default parameters and `finalTime` of each model.
 | `snow` | Snow | ensemble | 600 | 50 × 50 | fixed |
 | `solid_diffusion` | SolidDiffusion | ensemble | 400 | 31 × 31 | fixed |
 | `interspecific_competition` | InterspecificCompetition | ensemble | 200 | 40 × 40 | fixed |
+| `banded_vegetation` (v0.2.0) | BandedVegetation | grid and ensemble | 20 | 50 × 50 | random, seed 1 (grid) |
+| `daisy_world` (v0.2.0) | DaisyWorld | ensemble (counts of `daisy` and `soil_heat_mean`) | 200 | 50 × 50 | random, but see below |
+| `influenza` (v0.2.0) | Influenza | ensemble (counts of `state`) | 1800 | 40 × 40 | random |
 
 Since v0.2.0 the suite has a golden for each of the 13 patterns of `Life`
 (`data/*.life`). `lua/LifePatterns.lua` is not a model but the helpers that
 read and place those patterns (`getLife`, `insertPattern`), so `ca` has 15
 models; v0.1.0 listed it among the models left out.
 
-Not included: `BandedVegetation`, `DaisyWorld` (the cellular version) and
-`Influenza`, which have no DisSModel port yet.
+Since v0.2.0 every model of `ca` has a golden. Three of them need care:
+
+- `DaisyWorld` calls `Random{seed = 1}` in its `init`. In TerraME 2.0.1
+  that replaces the generator shared by the whole simulation
+  (`base/lua/Random.lua`), so every run uses seed 1 whatever seed was set
+  before: the 50 runs of `daisy_world` are expected to be identical, and a
+  port can only be compared with that one run.
+- `BandedVegetation` moves water cell by cell along a `Trajectory` sorted by
+  elevation. All the cells of a row have the same elevation, and their order
+  comes from Lua's `table.sort`, which does not define the order of equal
+  elements; if the Lua of TerraME is 5.3 or later, `table.sort` also picks
+  pivots at random from the clock for arrays longer than 100. Then two
+  generations of `banded_vegetation` may differ and their hashes may not
+  match. Check with `terrame -e 'print(_VERSION)'` and by generating twice.
+- `Influenza` runs `finalTime * flow_rate` = 1800 steps; the cells change
+  every 6 steps.
 
 ### Suite `sysdyn` (package `sysdyn` 0.8.3, commit `9e671cb`; `sci` commit `42b0b3e`)
 
@@ -121,9 +138,18 @@ step, with default parameters. Format: `seed, step, variable, value`.
 | `labyrinth_cross_room` (v0.2.0) | Labyrinth, `labyrinth = "crossRoom"` | 1000 | `found` |
 | `labyrinth_maze` (v0.2.0) | Labyrinth, `labyrinth = "maze"` | 1000 | `found` |
 
-Not included: the models without a DisSModel port (`Heatbugs`, `SpatialPD`,
-`Sugarscape`). v0.1.0 also left out `SingleAgent`, `GrowingSociety`,
-`Labyrinth` and `Overpopulation`.
+| `heatbugs` (v0.2.0) | Heatbugs | 100 | `unhappiness` (sum over the agents), `temp_mean` (mean temperature of the cells) |
+| `sugarscape` (v0.2.0) | Sugarscape | 50 | `population`, `wealth` (mean sugar), `fit` (mean vision / metabolism) |
+
+`SpatialPD` draws no random numbers, so it has a grid golden instead,
+`logo/grids/spatial_pd.csv.gz` (strategy of the agent in each cell, 101 × 101,
+200 steps; `lua/logo_grids.lua`). The model is in `logo` 0.5.6 but missing
+from its `load.lua`; the driver loads `lua/SpatialPD.lua` from the package,
+unchanged.
+
+Since v0.2.0 every model of `logo` has a golden. v0.1.0 left out
+`SingleAgent`, `GrowingSociety`, `Heatbugs`, `Labyrinth`, `Overpopulation`,
+`SpatialPD` and `Sugarscape`.
 
 ### File formats
 

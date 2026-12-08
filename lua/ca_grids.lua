@@ -35,6 +35,9 @@ local cases = {
 	{"anneal",          "Anneal",    {},                       true,  "cs", "state"},
 	{"oscillator",      "Oscillator",{},                       true,  "cs", "state"},
 	{"parasit",         "Parasit",   {},                       true,  "cs", "state"},
+	-- v0.2.0: random initial state; the rule draws no random numbers, but the
+	-- order of the cells of a row comes from table.sort (see the README)
+	{"banded_vegetation", "BandedVegetation", {},            true,  "cs", "state"},
 }
 
 local function argsText(args)

@@ -32,6 +32,13 @@ local function crossed(cs)
 	return out
 end
 
+-- DaisyWorld: mean soil heat, besides the counts of daisies.
+local function soilHeat(cs)
+	local sum = 0
+	forEachCell(cs, function(cell) sum = sum + cell.soilHeat end)
+	return {soil_heat_mean = sum / #cs}
+end
+
 local cases = {
 	{"growth",                    "Growth",                   {}, "cs",    "state"},
 	{"snow",                      "Snow",                     {}, "cs",    "state"},
@@ -39,6 +46,12 @@ local cases = {
 	{"interspecific_competition", "InterspecificCompetition", {}, "cells", "species"},
 	-- random initial state, deterministic rule: the counts check the initial draw
 	{"fire",                      "Fire",                     {}, "cs",    "state"},
+	-- v0.2.0
+	{"banded_vegetation",         "BandedVegetation",         {}, "cs",    "state"},
+	-- DaisyWorld calls Random{seed = 1} in init, which resets the shared
+	-- generator: every seed gives the same run (see the README)
+	{"daisy_world",               "DaisyWorld",               {}, "cs",    "daisy", soilHeat},
+	{"influenza",                 "Influenza",                {}, "cs",    "state"},
 }
 
 for _, c in ipairs(cases) do

@@ -79,6 +79,18 @@ local cases = {
 	{"labyrinth_maze", "Labyrinth", function(m)
 		return {found = countCells(m.cs, function(c) return c.state == "found" end)}
 	end, {labyrinth = "maze"}},
+	{"heatbugs", "Heatbugs", function(m)
+		local unhappiness = 0
+		forEachAgent(m.soc, function(a) unhappiness = unhappiness + a.unhappiness end)
+		local temp = 0
+		forEachCell(m.cs, function(c) temp = temp + c.temp end)
+		return {unhappiness = unhappiness, temp_mean = temp / #m.cs}
+	end},
+	{"sugarscape", "Sugarscape", function(m)
+		local n = #m.society
+		if n == 0 then return {population = 0} end
+		return {population = n, wealth = m.society:wealth(), fit = m.society:fit()}
+	end},
 }
 
 local function fmt(v)
