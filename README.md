@@ -39,6 +39,17 @@ Default parameters and `finalTime` of each model.
 | --- | --- | --- | --- | --- | --- |
 | `life_glider` | Life, `pattern = "glider"` | grid | 100 | 30 × 30 | fixed |
 | `life_rpentomino` | Life, `pattern = "rPentomino"` | grid | 100 | 30 × 30 | fixed |
+| `life_25p3h1` | Life, `pattern = "25P3H1"` | grid | 100 | 30 × 30 | fixed (v0.2.0) |
+| `life_blocker` | Life, `pattern = "blocker"` | grid | 100 | 30 × 30 | fixed (v0.2.0) |
+| `life_boattie` | Life, `pattern = "boatTie"` | grid | 100 | 30 × 30 | fixed (v0.2.0) |
+| `life_bookend` | Life, `pattern = "bookend"` | grid | 100 | 30 × 30 | fixed (v0.2.0) |
+| `life_dinnertable` | Life, `pattern = "dinnerTable"` | grid | 100 | 30 × 30 | fixed (v0.2.0) |
+| `life_figureeight` | Life, `pattern = "figureEight"` | grid | 100 | 30 × 30 | fixed (v0.2.0) |
+| `life_heavyspaceship` | Life, `pattern = "heavySpaceship"` | grid | 100 | 30 × 30 | fixed (v0.2.0) |
+| `life_octagon` | Life, `pattern = "octagon"` | grid | 100 | 30 × 30 | fixed (v0.2.0) |
+| `life_pentadecathlon` | Life, `pattern = "pentaDecathlon"` | grid | 100 | 30 × 30 | fixed (v0.2.0) |
+| `life_pulsar` | Life, `pattern = "pulsar"` | grid | 100 | 30 × 30 | fixed (v0.2.0) |
+| `life_rabbits` | Life, `pattern = "rabbits"` | grid | 100 | 30 × 30 | fixed (v0.2.0) |
 | `life_random` | Life | grid | 100 | 30 × 30 | random, seed 1 |
 | `parity` | Parity | grid | 500 | 50 × 50 | fixed |
 | `excitable` | Excitable | grid | 500 | 50 × 50 | fixed |
@@ -52,8 +63,13 @@ Default parameters and `finalTime` of each model.
 | `solid_diffusion` | SolidDiffusion | ensemble | 400 | 31 × 31 | fixed |
 | `interspecific_competition` | InterspecificCompetition | ensemble | 200 | 40 × 40 | fixed |
 
-Not included: `BandedVegetation`, `DaisyWorld` (the cellular version),
-`Influenza` and `LifePatterns`, which have no DisSModel port yet.
+Since v0.2.0 the suite has a golden for each of the 13 patterns of `Life`
+(`data/*.life`). `lua/LifePatterns.lua` is not a model but the helpers that
+read and place those patterns (`getLife`, `insertPattern`), so `ca` has 15
+models; v0.1.0 listed it among the models left out.
+
+Not included: `BandedVegetation`, `DaisyWorld` (the cellular version) and
+`Influenza`, which have no DisSModel port yet.
 
 ### Suite `sysdyn` (package `sysdyn` 0.8.3, commit `9e671cb`; `sci` commit `42b0b3e`)
 
@@ -98,11 +114,16 @@ step, with default parameters. Format: `seed, step, variable, value`.
 | `life_cycle` | LifeCycle | 100 | `agents` |
 | `ants` | Ants | 450 | `food` (the model's food counter), `bringing` (ants carrying food); see "How this version was generated" |
 | `disease` | Disease | 30 | `susceptible`, `infected`, `recovered` |
+| `single_agent` (v0.2.0) | SingleAgent | 100 | `x`, `y` (the walker's cell) |
+| `growing_society` (v0.2.0) | GrowingSociety | 60 | `agents` |
+| `overpopulation` (v0.2.0) | Overpopulation | 60 | `agents`, `full` (cells with at least one agent) |
+| `labyrinth` (v0.2.0) | Labyrinth, `labyrinth = "room"` | 1000 | `found` (1 from the step the agent reaches the exit) |
+| `labyrinth_cross_room` (v0.2.0) | Labyrinth, `labyrinth = "crossRoom"` | 1000 | `found` |
+| `labyrinth_maze` (v0.2.0) | Labyrinth, `labyrinth = "maze"` | 1000 | `found` |
 
-`SingleAgent` is not included (a single random walker has nothing to
-compare beyond the walk itself), nor the models without a DisSModel port
-(`GrowingSociety`, `Heatbugs`, `Labyrinth`, `Overpopulation`, `SpatialPD`,
-`Sugarscape`).
+Not included: the models without a DisSModel port (`Heatbugs`, `SpatialPD`,
+`Sugarscape`). v0.1.0 also left out `SingleAgent`, `GrowingSociety`,
+`Labyrinth` and `Overpopulation`.
 
 ### File formats
 

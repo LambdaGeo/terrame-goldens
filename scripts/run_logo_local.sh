@@ -11,7 +11,7 @@ export GOLDEN_LUA="$ROOT/lua"
 : "${GOLDEN_OUT:?set GOLDEN_OUT}"
 export GOLDEN_OUT
 mkdir -p "$GOLDEN_OUT/logo"
-CASES="predator_prey ants schelling life_cycle disease"
+CASES="predator_prey ants schelling life_cycle disease single_agent growing_society overpopulation labyrinth labyrinth_cross_room labyrinth_maze"
 for c in $CASES; do
   for s in $(seq 1 "$SEEDS"); do echo "$c $s"; done
 done | xargs -P "$JOBS" -n 2 sh -c '
