@@ -25,7 +25,7 @@ local function countCells(cs, select)
 	return n
 end
 
--- case, model, summary (model -> {variable = value})
+-- case, model, summary (model -> {variable = value}), arguments of the model
 local cases = {
 	{"schelling", "Schelling", function(m)
 		return {
@@ -55,6 +55,42 @@ local cases = {
 	{"disease", "Disease", function(m)
 		return {susceptible = m.susceptible, infected = m.infected, recovered = m.recovered}
 	end},
+	-- v0.2.0
+	{"single_agent", "SingleAgent", function(m)
+		-- the walker's cell; m.soc.agents[1] draws no random number (sample() would)
+		local cell = m.soc.agents[1]:getCell()
+		return {x = cell.x, y = cell.y}
+	end},
+	{"growing_society", "GrowingSociety", function(m)
+		return {agents = #m.soc}
+	end},
+	{"overpopulation", "Overpopulation", function(m)
+		return {
+			agents = #m.soc,
+			full = countCells(m.cs, function(c) return not c:isEmpty() end),
+		}
+	end},
+	{"labyrinth", "Labyrinth", function(m)
+		return {found = countCells(m.cs, function(c) return c.state == "found" end)}
+	end},
+	{"labyrinth_cross_room", "Labyrinth", function(m)
+		return {found = countCells(m.cs, function(c) return c.state == "found" end)}
+	end, {labyrinth = "crossRoom"}},
+	{"labyrinth_maze", "Labyrinth", function(m)
+		return {found = countCells(m.cs, function(c) return c.state == "found" end)}
+	end, {labyrinth = "maze"}},
+	{"heatbugs", "Heatbugs", function(m)
+		local unhappiness = 0
+		forEachAgent(m.soc, function(a) unhappiness = unhappiness + a.unhappiness end)
+		local temp = 0
+		forEachCell(m.cs, function(c) temp = temp + c.temp end)
+		return {unhappiness = unhappiness, temp_mean = temp / #m.cs}
+	end},
+	{"sugarscape", "Sugarscape", function(m)
+		local n = #m.society
+		if n == 0 then return {population = 0} end
+		return {population = n, wealth = m.society:wealth(), fit = m.society:fit()}
+	end},
 }
 
 local function fmt(v)
@@ -63,13 +99,15 @@ local function fmt(v)
 end
 
 for _, c in ipairs(cases) do
-	local name, model, summary = c[1], c[2], c[3]
+	local name, model, summary, args = c[1], c[2], c[3], c[4] or {}
 	if ONLY and ONLY ~= name then goto continue end
 	local f = assert(io.open(goldenOutput("logo/"..name.."."..FIRST.."-"..LAST..".csv"), "w"))
 	f:write("seed,step,variable,value\n")
 	for seed = FIRST, LAST do
 		Random{seed = seed}
-		local m = _G[model]{}
+		local copy = {}
+		for k, v in pairs(args) do copy[k] = v end
+		local m = _G[model](copy)
 		local function write(step)
 			local values = summary(m)
 			local keys = {}

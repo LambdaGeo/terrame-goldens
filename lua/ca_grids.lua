@@ -14,6 +14,17 @@ local SEED = 1
 local cases = {
 	{"life_glider",     "Life",      {pattern = "glider"},     false, "cs", "state"},
 	{"life_rpentomino", "Life",      {pattern = "rPentomino"}, false, "cs", "state"},
+	{"life_25p3h1",    "Life",      {pattern = "25P3H1"},       false, "cs", "state"},
+	{"life_blocker",   "Life",      {pattern = "blocker"},      false, "cs", "state"},
+	{"life_boattie",   "Life",      {pattern = "boatTie"},      false, "cs", "state"},
+	{"life_bookend",   "Life",      {pattern = "bookend"},      false, "cs", "state"},
+	{"life_dinnertable", "Life",      {pattern = "dinnerTable"},  false, "cs", "state"},
+	{"life_figureeight", "Life",      {pattern = "figureEight"},  false, "cs", "state"},
+	{"life_heavyspaceship", "Life",      {pattern = "heavySpaceship"}, false, "cs", "state"},
+	{"life_octagon",   "Life",      {pattern = "octagon"},      false, "cs", "state"},
+	{"life_pentadecathlon", "Life",      {pattern = "pentaDecathlon"}, false, "cs", "state"},
+	{"life_pulsar",    "Life",      {pattern = "pulsar"},       false, "cs", "state"},
+	{"life_rabbits",   "Life",      {pattern = "rabbits"},      false, "cs", "state"},
 	{"life_random",     "Life",      {},                       true,  "cs", "state"},
 	{"parity",          "Parity",    {},                       false, "cs", "state"},
 	{"excitable",       "Excitable", {},                       false, "cs", "state"},
@@ -24,6 +35,9 @@ local cases = {
 	{"anneal",          "Anneal",    {},                       true,  "cs", "state"},
 	{"oscillator",      "Oscillator",{},                       true,  "cs", "state"},
 	{"parasit",         "Parasit",   {},                       true,  "cs", "state"},
+	-- v0.2.0: random initial state; the rule draws no random numbers, but the
+	-- order of the cells of a row comes from table.sort (see the README)
+	{"banded_vegetation", "BandedVegetation", {},            true,  "cs", "state"},
 }
 
 local function argsText(args)

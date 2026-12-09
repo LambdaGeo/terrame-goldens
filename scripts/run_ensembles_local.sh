@@ -15,7 +15,7 @@ export GOLDEN_LUA="$ROOT/lua" GOLDEN_SEEDS="$SEEDS"
 export GOLDEN_OUT
 mkdir -p "$GOLDEN_OUT/ca/ensembles"
 
-CASES="growth snow solid_diffusion interspecific_competition fire"
+CASES="growth snow solid_diffusion interspecific_competition fire banded_vegetation daisy_world influenza"
 for c in $CASES; do
   for s in $(seq 1 "$SEEDS"); do echo "$c $s"; done
 done | xargs -P "$JOBS" -n 2 sh -c '

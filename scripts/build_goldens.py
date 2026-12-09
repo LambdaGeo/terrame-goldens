@@ -115,6 +115,7 @@ def main() -> None:
     sysdyn = build_sysdyn(build / "sysdyn", out / "sysdyn")
     logo = build_ensembles(build / "logo", out / "logo", args.seeds,
                            header="seed,step,variable,value")
+    logo_grids = build_grids(build / "logo" / "grids", out / "logo" / "grids")
 
     files = []
     for p in sorted(out.rglob("*")):
@@ -133,6 +134,7 @@ def main() -> None:
         "ca": {"grids": grids, "ensembles": ensembles},
         "sysdyn": sysdyn,
         "logo": logo,
+        "logo_grids": logo_grids,
         "files": files,
     }
     (ROOT / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")

@@ -1,0 +1,2 @@
+case,model,arguments,seed,final_time,xdim,ydim,attribute
+spatial_pd,SpatialPD,,,200,101,101,strategy
