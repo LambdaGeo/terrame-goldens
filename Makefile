@@ -3,7 +3,7 @@
 DOCKER_IMAGE ?= profsergiocosta/terrame-luccme:0.4.2
 SEEDS ?= 50
 JOBS ?= 2
-VERSION ?= v0.1.0
+VERSION ?= v0.2.0
 
 .PHONY: help packages run-docker run-local build check
 

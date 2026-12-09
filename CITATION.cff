@@ -8,8 +8,8 @@ abstract: >-
   seeds and SHA-256 hashes, and the harness that regenerates them in the terrame-docker image.
   They are used to verify the DisSModel extensions dissmodel-ca, dissmodel-sysdyn and
   dissmodel-abm against TerraME itself.
-version: 0.1.0
-date-released: "2026-10-22"
+version: 0.2.0
+date-released: "2026-12-09"
 references:
   - type: software
     title: "terrame-docker: TerraME and LuccME in a Docker image"
