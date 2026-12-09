@@ -76,15 +76,14 @@ Since v0.2.0 every model of `ca` has a golden. Three of them need care:
 - `DaisyWorld` calls `Random{seed = 1}` in its `init`. In TerraME 2.0.1
   that replaces the generator shared by the whole simulation
   (`base/lua/Random.lua`), so every run uses seed 1 whatever seed was set
-  before: the 50 runs of `daisy_world` are expected to be identical, and a
-  port can only be compared with that one run.
+  before. Confirmed in v0.2.0: the 50 runs of `daisy_world` are identical,
+  and a port can only be compared with that one run.
 - `BandedVegetation` moves water cell by cell along a `Trajectory` sorted by
-  elevation. All the cells of a row have the same elevation, and their order
-  comes from Lua's `table.sort`, which does not define the order of equal
-  elements; if the Lua of TerraME is 5.3 or later, `table.sort` also picks
-  pivots at random from the clock for arrays longer than 100. Then two
-  generations of `banded_vegetation` may differ and their hashes may not
-  match. Check with `terrame -e 'print(_VERSION)'` and by generating twice.
+  elevation, and all the cells of a row have the same elevation. TerraME
+  2.0.1 runs Lua 5.3, whose `table.sort` may pick pivots from the clock, so
+  the order of equal cells could change between runs. It did not in
+  practice: two generations of `banded_vegetation`, hours apart, are
+  identical.
 - `Influenza` runs `finalTime * flow_rate` = 1800 steps; the cells change
   every 6 steps.
 
@@ -146,6 +145,16 @@ step, with default parameters. Format: `seed, step, variable, value`.
 200 steps; `lua/logo_grids.lua`). The model is in `logo` 0.5.6 but missing
 from its `load.lua`; the driver loads `lua/SpatialPD.lua` from the package,
 unchanged.
+
+`ants` is not reproducible bit for bit. `Ants.lua` places each ant with
+`math.random(1, 4)` (`random_start`), Lua's own generator, which
+`Random{seed = ...}` does not touch and which TerraME 2.0.1 starts from a
+different state in every run (`print(math.random(1, 1000000))` gives a
+different number each time). The generation of v0.2.0 differed from v0.1.0
+in all 50 seeds, from the first ant that reaches the food (step 13 for
+seed 1). v0.2.0 keeps the file of v0.1.0, so that every file of v0.1.0 is
+unchanged; for a comparison by distribution, any generation is as good.
+No other model of `ca`, `sysdyn` or `logo` calls `math.random`.
 
 Since v0.2.0 every model of `logo` has a golden. v0.1.0 left out
 `SingleAgent`, `GrowingSociety`, `Heatbugs`, `Labyrinth`, `Overpopulation`,
