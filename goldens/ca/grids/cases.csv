@@ -1,6 +1,17 @@
 case,model,arguments,seed,final_time,xdim,ydim,attribute
 life_glider,Life,pattern=glider,,100,30,30,state
 life_rpentomino,Life,pattern=rPentomino,,100,30,30,state
+life_25p3h1,Life,pattern=25P3H1,,100,30,30,state
+life_blocker,Life,pattern=blocker,,100,30,30,state
+life_boattie,Life,pattern=boatTie,,100,30,30,state
+life_bookend,Life,pattern=bookend,,100,30,30,state
+life_dinnertable,Life,pattern=dinnerTable,,100,30,30,state
+life_figureeight,Life,pattern=figureEight,,100,30,30,state
+life_heavyspaceship,Life,pattern=heavySpaceship,,100,30,30,state
+life_octagon,Life,pattern=octagon,,100,30,30,state
+life_pentadecathlon,Life,pattern=pentaDecathlon,,100,30,30,state
+life_pulsar,Life,pattern=pulsar,,100,30,30,state
+life_rabbits,Life,pattern=rabbits,,100,30,30,state
 life_random,Life,,1,100,30,30,state
 parity,Parity,,,500,50,50,state
 excitable,Excitable,,,500,50,50,state
@@ -11,3 +22,4 @@ fire,Fire,,1,100,60,60,state
 anneal,Anneal,,1,100,80,80,state
 oscillator,Oscillator,,1,400,50,50,state
 parasit,Parasit,,1,500,50,50,state
+banded_vegetation,BandedVegetation,,1,20,50,50,state
